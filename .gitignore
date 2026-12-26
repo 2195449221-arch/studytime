@@ -1,0 +1,14 @@
+# Local builds and coverage reports
+/studytime
+/studytime.exe
+/bin/
+*.test
+*.test.exe
+/coverage.out
+/coverage.html
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.idea/
