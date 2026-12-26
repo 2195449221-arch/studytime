@@ -20,10 +20,10 @@ func TestSummarize(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		back_up := slices.Clone(tt.sessions)
+		backup := slices.Clone(tt.sessions)
 		got := summarize(tt.sessions)
-		if !slices.Equal(tt.sessions, back_up) {
-			t.Errorf("summarize mutated input slice: got %v, want %v", tt.sessions, back_up)
+		if !slices.Equal(tt.sessions, backup) {
+			t.Errorf("summarize mutated input slice: got %v, want %v", tt.sessions, backup)
 		}
 		if got != tt.want {
 			t.Errorf("summarize(%v) = %+v, want %+v", tt.sessions, got, tt.want)

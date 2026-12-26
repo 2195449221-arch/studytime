@@ -2,29 +2,28 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"os"
-	"strconv"
+	"time"
 )
 
 func main() {
-	minutes, err := parseMinutes(os.Args[1:])
+	output, err := run(os.Args[1:], time.Now())
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	fmt.Println("本周学习", formatDuration(minutes))
+	fmt.Println(output)
 }
 
-func parseMinutes(args []string) (int, error) {
-	if len(args) != 1 {
-		return 0, errors.New("用法：studytime <总分钟数>")
+func quickReport(args []string) (string, error) {
+	sessions, err := parseSessions(args)
+	if err != nil {
+		return "", err
 	}
-
-	minutes, err := strconv.Atoi(args[0])
-	if err != nil || minutes < 0 {
-		return 0, errors.New("总分钟数必须是非负整数")
+	stats := summarize(sessions)
+	if stats.count == 1 {
+		return "本周学习 " + formatDuration(stats.totalMinutes), nil
 	}
-	return minutes, nil
+	return "本周学习统计\n" + formatStats(stats), nil
 }

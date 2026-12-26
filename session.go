@@ -6,15 +6,16 @@ type studyStats struct {
 	longestMinutes int
 }
 
+// summarize 的输入已经过校验，分钟数非负且总和不超过 int 上限。
 func summarize(sessions []int) studyStats {
-	max := 0
+	longest := 0
 	count := len(sessions)
 	total := 0
 	for _, minutes := range sessions {
 		total += minutes
-		if minutes > max {
-			max = minutes
+		if minutes > longest {
+			longest = minutes
 		}
 	}
-	return studyStats{count: count, totalMinutes: total, longestMinutes: max}
+	return studyStats{count: count, totalMinutes: total, longestMinutes: longest}
 }

@@ -7,6 +7,10 @@
 /coverage.out
 /coverage.html
 
+# Local study records when STUDYTIME_DIR points into this checkout
+studytime-*.json
+studytime-*.tmp
+
 # Local environment and editor files
 .env
 .env.*
